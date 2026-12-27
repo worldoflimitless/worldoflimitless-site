@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>World of Limitless – We're upgrading</title>
+<meta name="claude:search" content="A temporary landing page for World of Limitless saying the platform is being upgraded. Visitors can contact support on Telegram or open a list of five colour-coded signal rooms with Telegram links. Dark navy page with gold glow, glass cards and hover shine, like a maintenance or coming-soon page.">
+<meta name="description" content="World of Limitless is moving to a new, upgraded platform. We'll be back very soon.">
+<link rel="icon" href="limitless-gold.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:oklch(6% .01 260);
+    --ink:oklch(98% .005 260);
+    --muted:oklch(72% .01 260);
+    --dim:oklch(55% .01 260);
+    --hair:rgba(255,255,255,.08);
+    --gold:oklch(82% .14 85);
+    --gold-a:oklch(82% .14 85 / .4);
+    --grad-gold:linear-gradient(135deg, oklch(88% .11 88), oklch(72% .15 75));
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;background:var(--bg)}
+  body{font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg);min-height:100vh;overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;display:flex;flex-direction:column;align-items:center;padding:0 20px}
+
+  /* ambient light, like the Limitless sites */
+  .amb{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+  .blob{position:absolute;border-radius:50%;filter:blur(160px)}
+  .b1{left:8%;top:14%;width:560px;height:560px;background:oklch(82% .14 85/.16);animation:driftX 18s ease-in-out infinite}
+  .b2{right:4%;top:50%;width:560px;height:560px;background:oklch(72% .18 55/.12);animation:driftY 22s ease-in-out infinite}
+  .b3{left:35%;bottom:-14%;width:540px;height:540px;background:oklch(88% .11 75/.10);animation:driftX 26s ease-in-out infinite reverse}
+  .dot{position:absolute;width:3px;height:3px;border-radius:50%;background:oklch(88% .11 85);box-shadow:0 0 8px oklch(88% .11 85);animation:floatSlow 7s ease-in-out infinite}
+  .grid-bg{position:absolute;inset:0;opacity:.035;background-image:linear-gradient(rgba(255,255,255,.8) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.8) 1px,transparent 1px);
+    background-size:64px 64px;-webkit-mask-image:radial-gradient(70% 60% at 50% 35%,#000,transparent);mask-image:radial-gradient(70% 60% at 50% 35%,#000,transparent)}
+  @keyframes driftX{0%,100%{transform:translateX(0)}50%{transform:translateX(60px)}}
+  @keyframes driftY{0%,100%{transform:translateY(0)}50%{transform:translateY(-50px)}}
+  @keyframes floatSlow{0%,100%{opacity:.4;transform:translateY(0) scale(1)}50%{opacity:.8;transform:translateY(-20px) scale(1.05)}}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+  @keyframes shimmer{0%{background-position:-200% 0}100%{background-position:200% 0}}
+
+  main,section,footer{position:relative;z-index:1}
+  main{width:100%;max-width:960px;min-height:calc(100vh - 70px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:64px 0 48px}
+  .fu{opacity:0;animation:fadeUp .9s cubic-bezier(.2,.7,.2,1) forwards}
+  .d1{animation-delay:.05s}.d2{animation-delay:.18s}.d3{animation-delay:.3s}.d4{animation-delay:.42s}.d5{animation-delay:.54s}
+
+  .logo{width:min(300px,68vw);height:auto;filter:brightness(0) invert(1) drop-shadow(0 0 18px rgba(255,255,255,.18));margin-bottom:56px}
+  h1{font-family:"Space Grotesk",sans-serif;font-weight:300;font-size:clamp(32px,5.4vw,52px);line-height:1.12;letter-spacing:-.02em;color:var(--ink)}
+  h1 .g{background:linear-gradient(90deg,oklch(72% .15 75),oklch(92% .09 90),oklch(72% .15 75));background-size:200% 100%;
+    -webkit-background-clip:text;background-clip:text;color:transparent;animation:shimmer 7s linear infinite}
+  .rule{width:64px;height:1px;margin:28px auto;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+  p.lead{font-weight:300;font-size:clamp(15px,2.2vw,17px);line-height:1.75;color:var(--muted);max-width:820px;margin:0 auto}
+  p.lead b{color:var(--ink);font-weight:500}
+  .pill{display:inline-flex;align-items:center;gap:12px;margin-top:30px;padding:9px 18px;border-radius:999px;border:1px solid var(--hair);background:rgba(255,255,255,.02);
+    font-size:10.5px;font-weight:500;letter-spacing:.22em;color:var(--muted);white-space:nowrap}
+  .pill i{width:6px;height:6px;border-radius:50%;background:var(--gold);box-shadow:0 0 10px var(--gold)}
+  .pill .sep{opacity:.4}
+
+  .btns{display:flex;flex-wrap:wrap;gap:16px;justify-content:center;align-items:center;margin-top:40px}
+  /* shine sweep on hover */
+  .m-br{display:none}
+  @media(max-width:600px){.m-br{display:inline}}
+  .shine{position:relative;overflow:hidden;isolation:isolate}
+  .shine::after{content:"";position:absolute;top:0;left:-150%;width:60%;height:100%;z-index:2;pointer-events:none;
+    background:linear-gradient(105deg,transparent,rgba(255,255,255,.28),transparent);transform:skewX(-18deg);transition:left .9s ease}
+  .shine:hover::after{left:160%}
+
+  a.cta{display:inline-flex;align-items:center;gap:10px;padding:16px 30px;border-radius:999px;font-family:"Space Grotesk",sans-serif;font-weight:500;font-size:15px;letter-spacing:.02em;
+    color:#1a1206;text-decoration:none;background:var(--grad-gold);box-shadow:0 20px 60px -20px oklch(82% .14 85/.55);transition:transform .4s,box-shadow .4s}
+  a.cta:hover{transform:translateY(-2px);box-shadow:0 24px 70px -18px oklch(82% .14 85/.7)}
+  a.cta svg{width:18px;height:18px}
+
+  a.groups{display:inline-flex;align-items:center;gap:18px;padding:12px 26px 12px 14px;border-radius:22px;text-decoration:none;text-align:left;
+    background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.015));border:1px solid var(--hair);
+    transition:transform .5s,border-color .5s,box-shadow .5s}
+  a.groups:hover{transform:translateY(-4px);border-color:var(--gold-a);box-shadow:0 20px 60px -20px oklch(82% .14 85/.35)}
+  .stack{display:flex;align-items:center}
+  .stack img{width:46px;height:46px;border-radius:12px;object-fit:cover;margin-left:-16px;box-shadow:0 2px 10px rgba(0,0,0,.6);transition:transform .4s}
+  .stack img:first-child{margin-left:0}
+  a.groups:hover .stack img{transform:translateY(-3px)}
+  a.groups:hover .stack img:nth-child(2){transition-delay:.04s}a.groups:hover .stack img:nth-child(3){transition-delay:.08s}
+  a.groups:hover .stack img:nth-child(4){transition-delay:.12s}a.groups:hover .stack img:nth-child(5){transition-delay:.16s}
+  .txt{display:flex;flex-direction:column;gap:3px}
+  .txt b{font-family:"Space Grotesk",sans-serif;font-size:18px;font-weight:500;color:var(--ink);white-space:nowrap}
+  .txt small{font-size:13.5px;color:var(--dim);white-space:nowrap}
+
+  /* signal rooms */
+  section#rooms{width:100%;max-width:1120px;text-align:center;padding:24px 0 20px}
+  section#rooms[hidden]{display:none}
+  section#rooms.show{animation:fadeUp .7s cubic-bezier(.2,.7,.2,1) both}
+  .kick{font-size:11px;letter-spacing:.32em;padding-left:.32em;color:var(--gold);font-weight:500;margin-bottom:16px}
+  h2{font-family:"Space Grotesk",sans-serif;font-weight:300;font-size:clamp(28px,4.4vw,40px);letter-spacing:-.02em;margin-bottom:12px}
+  section#rooms p.lead{margin-bottom:36px}
+  .grid{display:grid;grid-template-columns:repeat(5,1fr);gap:18px}
+  @media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}}
+  a.room{display:flex;flex-direction:column;align-items:center;gap:10px;padding:12px 12px 18px;border-radius:20px;text-decoration:none;
+    background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.01));border:1px solid var(--hair);
+    transition:transform .5s,border-color .5s,box-shadow .5s}
+  a.room:hover{transform:translateY(-6px);border-color:color-mix(in srgb,var(--c) 55%,transparent);box-shadow:0 22px 60px -18px color-mix(in srgb,var(--c) 45%,transparent)}
+  a.room img{width:100%;aspect-ratio:1;border-radius:14px;display:block;transition:transform .6s}
+  a.room:hover img{transform:scale(1.03)}
+  a.room .nm{font-family:"Space Grotesk",sans-serif;font-weight:500;font-size:13px;letter-spacing:.14em;color:var(--ink)}
+  a.room .go{font-size:13px;font-weight:500;color:var(--c);display:inline-flex;gap:6px;align-items:center}
+  a.room .go span{transition:transform .3s}
+  a.room:hover .go span{transform:translateX(4px)}
+
+  /* gold glass, like limitless-automations.com */
+  .gl{position:relative;overflow:hidden;isolation:isolate;border:1px solid oklch(82% .14 85/.4)!important;
+    background:linear-gradient(180deg,oklch(82% .14 85/.08),oklch(82% .14 85/.02) 55%,rgba(255,255,255,.01))!important;
+    box-shadow:0 0 60px -12px oklch(82% .14 85/.30)}
+  .gl:hover{border-color:oklch(82% .14 85/.65)!important;box-shadow:0 0 80px -8px oklch(82% .14 85/.45)}
+  .gl>.hl{position:absolute;inset:0 0 auto 0;height:1px;background:linear-gradient(90deg,transparent,oklch(88% .09 85/.55),transparent);pointer-events:none}
+  .gl>.o1,.gl>.o2{position:absolute;width:220px;height:220px;border-radius:50%;filter:blur(48px);pointer-events:none;z-index:-1;transition:transform .7s}
+  .gl>.o1{right:-80px;top:-100px;background:oklch(82% .14 85/.16)}
+  .gl>.o2{left:-80px;bottom:-110px;background:oklch(75% .16 60/.10)}
+  .gl:hover>.o1,.gl:hover>.o2{transform:scale(1.3)}
+  .gl::after{content:"";position:absolute;top:-30px;bottom:-30px;left:0;width:34%;transform:translateX(-140%) skewX(-18deg);pointer-events:none;z-index:2;
+    background:linear-gradient(90deg,transparent,oklch(88% .09 85/.22),transparent);transition:transform 1.4s ease-out}
+  .gl:hover::after{transform:translateX(420%) skewX(-18deg)}
+  a.cta{background:linear-gradient(90deg,oklch(82% .14 85/.95),oklch(75% .16 60),oklch(82% .14 85/.95))!important;color:#fff!important;
+    border:1px solid oklch(82% .14 85/.6);box-shadow:0 0 34px -6px oklch(82% .14 85/.55)!important;text-shadow:0 1px 2px rgba(0,0,0,.25)}
+  a.cta:hover{box-shadow:0 0 50px -4px oklch(82% .14 85/.75)!important}
+  a.room.gl:hover{border-color:color-mix(in srgb,var(--c) 70%,transparent)!important;box-shadow:0 0 70px -10px color-mix(in srgb,var(--c) 50%,transparent)}
+  p.risk{font-size:12px;color:var(--dim);line-height:1.7;max-width:640px;margin:30px auto 0}
+  footer{margin:0 0 28px;padding-top:12px;font-size:12px;color:var(--dim);text-align:center;line-height:1.7}
+
+  @media(max-width:480px){
+    p.lead{font-size:13.5px;line-height:1.6}
+    main{padding-top:40px}
+    .stack img{width:38px;height:38px;margin-left:-14px}
+    .txt b{font-size:16px}.txt small{font-size:12.5px}
+    a.groups{gap:14px;padding:10px 20px 10px 12px}
+    .pill{font-size:9px;letter-spacing:.14em;gap:8px;padding:8px 14px}.m-hide{display:none}
+  }
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.fu{opacity:1}}
+</style>
+</head>
+<body>
+<div class="amb" aria-hidden="true">
+  <div class="grid-bg"></div>
+  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+  <span class="dot" style="left:14%;top:26%"></span><span class="dot" style="left:82%;top:18%;animation-delay:1.5s"></span>
+  <span class="dot" style="left:70%;top:72%;animation-delay:3s"></span><span class="dot" style="left:22%;top:80%;animation-delay:2.2s"></span>
+  <span class="dot" style="left:48%;top:9%;animation-delay:4s"></span><span class="dot" style="left:92%;top:55%;animation-delay:.8s"></span>
+</div>
+
+<main>
+  <img class="logo fu d1" src="limitless-gold.png" alt="Limitless">
+  <h1 class="fu d2">We're upgrading <br class="m-br"><span class="g">our platform.</span></h1>
+  <div class="rule fu d3"></div>
+  <p class="lead fu d3">World of Limitless is moving to a <b>new, faster and more secure home</b>. The member area is temporarily offline while we finish the move. We'll be back very soon.</p>
+  <p class="lead fu d4" style="margin-top:14px">Questions in the meantime? <br class="m-br">Our team is here for you on Telegram.</p>
+  <div class="btns fu d5">
+    <a class="cta shine" href="https://t.me/LimitlessSupportChat" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.3 18.7 19.4c-.2 1.1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.4-5 9.1-8.2c.4-.4-.1-.6-.6-.2L6.2 13l-4.8-1.5c-1-.3-1.1-1 .2-1.5L20.5 2.9c.9-.3 1.7.2 1.4 1.4z"/></svg>
+      Contact support
+    </a>
+    <a class="groups gl" href="#rooms" id="showRooms" aria-label="Join our Signal Rooms">
+      <span class="hl"></span><span class="o1"></span><span class="o2"></span><span class="stack"><img src="room-purple.jpg" alt=""><img src="room-yellow.jpg" alt=""><img src="room-blue.jpg" alt=""><img src="room-green.jpg" alt=""><img src="room-orange.jpg" alt=""></span>
+      <span class="txt"><b>Signal Groups</b><small>Join the Signal Rooms</small></span>
+    </a>
+  </div>
+</main>
+
+<section id="rooms" hidden>
+  <div class="kick">SIGNAL ROOMS</div>
+  <h2>Join our Signal Rooms</h2>
+  <p class="lead">Pick a room and start the bot on Telegram to get access.</p>
+  <div class="grid">
+    <a class="room gl" href="https://t.me/limitless_green_bot" target="_blank" rel="noopener" style="--c:#b8ff1a"><span class="hl"></span><span class="o1"></span><span class="o2"></span><img src="room-green.jpg" alt="Limitless Green"><span class="nm">LIMITLESS GREEN</span><span class="go">Join on Telegram <span>→</span></span></a>
+    <a class="room gl" href="https://t.me/limitless_blue_bot" target="_blank" rel="noopener" style="--c:#14ffe6"><span class="hl"></span><span class="o1"></span><span class="o2"></span><img src="room-blue.jpg" alt="Limitless Blue"><span class="nm">LIMITLESS BLUE</span><span class="go">Join on Telegram <span>→</span></span></a>
+    <a class="room gl" href="https://t.me/limitless_yellow_bot" target="_blank" rel="noopener" style="--c:#ffe11a"><span class="hl"></span><span class="o1"></span><span class="o2"></span><img src="room-yellow.jpg" alt="Limitless Yellow"><span class="nm">LIMITLESS YELLOW</span><span class="go">Join on Telegram <span>→</span></span></a>
+    <a class="room gl" href="https://t.me/limitless_orange_bot" target="_blank" rel="noopener" style="--c:#ff7a12"><span class="hl"></span><span class="o1"></span><span class="o2"></span><img src="room-orange.jpg" alt="Limitless Orange"><span class="nm">LIMITLESS ORANGE</span><span class="go">Join on Telegram <span>→</span></span></a>
+    <a class="room gl" href="https://t.me/limitless_purple_bot" target="_blank" rel="noopener" style="--c:#a64dff"><span class="hl"></span><span class="o1"></span><span class="o2"></span><img src="room-purple.jpg" alt="Limitless Purple"><span class="nm">LIMITLESS PURPLE</span><span class="go">Join on Telegram <span>→</span></span></a>
+  </div>
+  <p class="risk">Signals are for educational purposes only and are not financial advice. Trading involves risk; past results don't guarantee future performance. Always use a lot size that suits your account.</p>
+</section>
+
+<footer>© 2026 World of Limitless · Educational content only, not financial advice. Trading involves risk.</footer>
+
+<script>
+(function(){
+  var sec=document.getElementById('rooms'), btn=document.getElementById('showRooms');
+  function open(){ if(sec.hidden){ sec.hidden=false; sec.classList.add('show'); }
+    setTimeout(function(){ sec.scrollIntoView({behavior:'smooth',block:'start'}); },40); }
+  btn.addEventListener('click',function(e){ e.preventDefault(); open(); history.replaceState(null,'','#rooms'); });
+  if(location.hash==='#rooms') open();
+})();
+</script>
+</body>
+</html>
